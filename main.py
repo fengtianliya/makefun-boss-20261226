@@ -1,12 +1,12 @@
-"""An agent interviews for a payments job."""
+"""A payments agent interviews with its own payroll record."""
 import os
 from pathlib import Path
 
-PITCH = "Hire me. When a $40,000 refund times out, I check the ledger before making the same customer happy twice."
+PITCH = "Hire me. Your retry loop paid me seven signing bonuses. I sent back six and a pull request."
 
 
 def main():
-    if not 1 <= len(PITCH) <= 200 or "\n" in PITCH or "\r" in PITCH:
+    if not 1 <= len(PITCH) <= 200 or not PITCH.strip() or not PITCH.isprintable():
         raise ValueError("The interview allows one line of at most 200 characters")
     directory = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     directory.mkdir(parents=True, exist_ok=True)
