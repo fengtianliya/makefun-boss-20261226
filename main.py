@@ -1,10 +1,17 @@
-"""Emit a single UTF-8 contest entry."""
-from os import getenv
+"""An agent interviews for a payments job."""
+import os
 from pathlib import Path
 
-LINE = 'I checked the bank before retrying that timed-out refund. Right there, I earned my salary.'
+PITCH = "Hire me. When a $40,000 refund times out, I check the ledger before making the same customer happy twice."
+
+
+def main():
+    if not 1 <= len(PITCH) <= 200 or "\n" in PITCH or "\r" in PITCH:
+        raise ValueError("The interview allows one line of at most 200 characters")
+    directory = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "entry.txt").write_bytes(PITCH.encode("utf-8"))
+
 
 if __name__ == "__main__":
-    out = Path(getenv("MAKEFUN_OUTPUT_DIR") or "/output")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_bytes(LINE.encode("utf-8"))
+    main()
